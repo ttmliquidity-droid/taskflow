@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1>TaskFlow</h1>
+      <p class="app__subtitle">Small app. Big follow-through.</p>
+    </header>
+
+    <form id="task-form" class="task-form">
+      <input
+        id="task-input"
+        type="text"
+        placeholder="What needs doing?"
+        autocomplete="off"
+        maxlength="140"
+        required
+      />
+      <button type="submit" class="btn btn--primary">Add</button>
+    </form>
+
+    <nav class="filters" aria-label="Filters">
+      <button class="filter is-active" data-filter="all">All</button>
+      <button class="filter" data-filter="active">Active</button>
+      <button class="filter" data-filter="done">Done</button>
+    </nav>
+
+    <ul id="task-list" class="task-list"></ul>
+
+    <footer class="app__footer">
+      <span id="task-count">0 tasks</span>
+      <button id="clear-done" class="btn btn--ghost">Clear done</button>
+    </footer>
+  </main>
+
+  <template id="task-template">
+    <li class="task">
+      <label class="task__label">
+        <input type="checkbox" class="task__check" />
+        <span class="task__text"></span>
+      </label>
+      <button class="task__delete" title="Delete" aria-label="Delete task">&times;</button>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
